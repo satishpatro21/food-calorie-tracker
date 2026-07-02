@@ -1,0 +1,22 @@
+# Dataset config for training a custom food detector.
+# Roboflow generates this for you on export — this is a template to match.
+# Paths are relative to this file.
+
+path: ./food_dataset
+train: images/train
+val: images/val
+
+# List every class your dataset is labelled with, in order (index 0, 1, 2...).
+# Keep it small (15-30 foods) for a strong, demo-able model.
+# These must match the keys you add to nutrition_data.json.
+names:
+  0: rice
+  1: roti
+  2: dal
+  3: paneer
+  4: dosa
+  5: idli
+  6: biryani
+  7: samosa
+  8: chicken curry
+  9: egg

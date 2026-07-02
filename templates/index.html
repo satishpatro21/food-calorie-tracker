@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plate — food scan &amp; calorie tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <circle cx="12" cy="12" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      </svg>
+      <span class="brand-name">Plate</span>
+    </div>
+    <div class="model-badge" id="modelBadge">model: —</div>
+  </header>
+
+  <main>
+    <!-- ONBOARDING -->
+    <section class="card onboarding" id="onboarding">
+      <p class="eyebrow">Step one</p>
+      <h1>Set your daily target</h1>
+      <p class="lede">We use your details to estimate a calorie goal. Everything stays on your machine.</p>
+      <div class="form-grid">
+        <label>Name<input id="name" value="You" /></label>
+        <label>Weight (kg)<input id="weight_kg" type="number" value="65" /></label>
+        <label>Height (cm)<input id="height_cm" type="number" value="170" /></label>
+        <label>Age<input id="age" type="number" value="27" /></label>
+        <label>Sex
+          <select id="sex"><option value="female">Female</option><option value="male">Male</option></select>
+        </label>
+        <label>Activity
+          <select id="activity">
+            <option value="sedentary">Sedentary</option>
+            <option value="light">Light</option>
+            <option value="moderate" selected>Moderate</option>
+            <option value="active">Active</option>
+            <option value="very_active">Very active</option>
+          </select>
+        </label>
+        <label>Goal
+          <select id="goal">
+            <option value="lose">Lose weight</option>
+            <option value="maintain" selected>Maintain</option>
+            <option value="gain">Gain</option>
+          </select>
+        </label>
+      </div>
+      <button class="primary" id="saveProfile">Start tracking</button>
+    </section>
+
+    <!-- APP -->
+    <section class="app-grid" id="app" hidden>
+      <!-- LEFT: scan -->
+      <div class="card scan">
+        <p class="eyebrow">Scan a meal</p>
+        <label class="dropzone" id="dropzone">
+          <input type="file" id="fileInput" accept="image/*" capture="environment" hidden />
+          <span id="dropText">Tap to take a photo or choose an image</span>
+          <img id="preview" alt="" hidden />
+        </label>
+
+        <div class="mode-row">
+          <span>Portion estimate</span>
+          <div class="toggle" id="modeToggle" data-mode="serving">
+            <button data-mode="serving" class="active">Standard serving</button>
+            <button data-mode="area">Scale by size</button>
+          </div>
+        </div>
+
+        <button class="primary" id="analyzeBtn" disabled>Analyse meal</button>
+
+        <div id="results" class="results" hidden>
+          <div class="results-head">
+            <span>Detected</span><span id="resultKcal"></span>
+          </div>
+          <ul id="resultList"></ul>
+          <p class="unmatched" id="unmatched" hidden></p>
+          <button class="ghost" id="logBtn">Add to today’s log</button>
+        </div>
+      </div>
+
+      <!-- RIGHT: dashboard -->
+      <div class="card dash">
+        <p class="eyebrow">Today</p>
+        <div class="plate">
+          <svg viewBox="0 0 200 200" class="ring">
+            <circle class="ring-track" cx="100" cy="100" r="86" />
+            <circle class="ring-fill" id="ringFill" cx="100" cy="100" r="86" />
+          </svg>
+          <div class="plate-center">
+            <span class="plate-kcal" id="eatenKcal">0</span>
+            <span class="plate-goal" id="goalKcal">/ 0 kcal</span>
+          </div>
+        </div>
+
+        <div class="macros" id="macros">
+          <div><b id="mProtein">0</b><span>protein</span></div>
+          <div><b id="mCarbs">0</b><span>carbs</span></div>
+          <div><b id="mFat">0</b><span>fat</span></div>
+        </div>
+
+        <div class="tips" id="tips"></div>
+
+        <div class="section-label">This week</div>
+        <div class="week" id="week"></div>
+
+        <div class="section-label">Meals today</div>
+        <ul class="meals" id="meals"><li class="empty">Nothing logged yet.</li></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
